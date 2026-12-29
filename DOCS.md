@@ -427,8 +427,8 @@ footprints.
 `count` spreads that many evenly; `spacing` sets the distance instead. `scale` is a number or `[first, last]`, `shift` moves them sideways off the
 curve (a list alternates: `[-15, 15]`), `from` and `to` (0-1) use part of the curve, and `"turn": false` keeps them upright.
 
-Put symbols in a file of their own and `include` it, and every page shows the same person. See
-`examples/characters.json`.
+Put symbols in a file of their own and `include` it, and every page shows the same person.
+`nibwright new characters.json --template characters` writes one to start from.
 
 ---
 
@@ -739,7 +739,6 @@ nibwright/
   guides.py        head, figure and perspective guides
   compose.py       puts everything together
   native/raster.cpp        the drawing core
-examples/          street, characters, portrait, page
 tests/             python3 -m unittest discover -s tests
 ```
 

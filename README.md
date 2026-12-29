@@ -12,8 +12,6 @@ letters it, and saves a PNG, PDF or CBZ.
 ![AI Optimized](https://img.shields.io/badge/AI-OPTIMIZED-f26522?style=for-the-badge)
 ![Text Based](https://img.shields.io/badge/COMICS-CODE_BASED-ff9d00?style=for-the-badge)
 
-<img src="examples/images/page.jpg" width="460" alt="A five-panel comic page drawn with Nibwright" />
-
 </div>
 
 <br>
@@ -74,11 +72,6 @@ nibwright render page.json
 * **Guides:** calculated heads at any angle with ten expressions, posed figures, and vanishing points.
 * **Feedback for agents:** errors that name the object, warnings about leaking colours and overlapping bubbles, section
   maps, and zoomed crops with a coordinate grid.
-
-<p align="center">
-<img src="examples/images/portrait.jpg" height="330" alt="Portrait" />
-<img src="examples/images/street.jpg" height="330" alt="Street in perspective" />
-</p>
 
 <br>
 

@@ -600,8 +600,8 @@ class TestFiles(unittest.TestCase):
     def test_page_list(self):
         self.assertEqual(page_list("1,3-4", 5), [0, 2, 3])
 
-    def test_examples_and_templates(self):
-        for f in [*(ROOT / "examples").glob("*.json"), *(ROOT / "nibwright" / "templates").glob("*.json")]:
+    def test_templates(self):
+        for f in (ROOT / "nibwright" / "templates").glob("*.json"):
             c = render_page(nibwright.load(f).pages[0], 0.4)
             self.assertEqual([w for w in c.warnings], [], f.name)
 
@@ -645,7 +645,7 @@ class TestDocs(unittest.TestCase):
                 if "size" not in d and "pages" not in d:
                     d = {"size": [1600, 2400], **d}
                 with self.subTest(file=name, block=m.group(1)[:80]):
-                    doc = Document(d, ROOT / "examples", "doc")
+                    doc = Document(d, ROOT / "nibwright" / "templates", "doc")
                     for p in doc.pages:
                         render_page(p, 0.25)
                 n += 1
