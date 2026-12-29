@@ -1,0 +1,27 @@
+// A comic page: five panels from a layout, with bubbles, a caption and a sound effect
+{
+  "size": [1600, 2400],
+  "background": "#ffffff",
+  "palette": {"ink": "#1b1a24", "sky": "#9ec9e2", "ground": "#d8b98a"},
+  "defaults": {"line": {"fill": "ink", "thickness": 5}, "bubble": {"caps": true, "bold": true}},
+  "layout": {"margin": 60, "gutter": 26, "rows": [{"height": 1.2, "cols": 1}, {"height": 1, "cols": [1, 1]}, {"height": 1.3, "cols": [2, 1]}]},
+  "panels": [
+    // Inside a drawing, 0,0 is the corner of the panel. Replace each one, or use "src": "panel.json".
+    {"id": "p1", "drawing": {
+      "lines": [{"id": "horizon", "start": [0, 480], "end": [1480, 470], "curve": [[700, 440]]}],
+      "colors": [{"at": [700, 200], "fill": "sky"}, {"at": [700, 600], "fill": "ground"}]}},
+    {"id": "p2", "background": "#f6e3c5"},
+    {"id": "p3", "background": "#e7edf3"},
+    {"id": "p4", "drawing": {"background": "#ffcf5c", "lines": [{"generate": "focus", "inner": 260, "thickness": [14, 0]}]}},
+    {"id": "p5", "background": "#22202e"}
+  ],
+  "bubbles": [
+    {"type": "caption", "panel": "p1", "position": [28, 28], "anchor": "top-left", "text": "Where it all began."},
+    {"panel": "p2", "position": [380, 130], "text": "Is somebody there?", "tail": [250, 380]},
+    {"panel": "p3", "type": "whisper", "position": [380, 130], "text": "Keep quiet.", "tail": [480, 360]}
+  ],
+  "text": [
+    {"panel": "p4", "text": "BOOM!", "font": "Bangers", "font_size": 240, "position": [480, 420], "anchor": "center", "rotate": -8,
+     "fill": "#e2452f", "outline": [{"thickness": 9, "fill": "ink"}, {"thickness": 8, "fill": "#fff"}], "warp": {"arc": 25}}
+  ]
+}

@@ -1,0 +1,17 @@
+// A street in correct perspective: write buildings in metres and let the camera place them
+{
+  "size": [1600, 900],
+  "background": {"type": "linear", "angle": 90, "colors": ["#7fb7d8", "#f6e7c8"]},
+  "palette": {"ink": "#1b1a24"},
+  "defaults": {"line": {"fill": "ink", "thickness": 3}},
+  // x = right, y = up, z = away from the viewer. The horizon sits at the camera's eye height.
+  "camera": {"position": [0, 1.7, 0], "yaw": 20, "fov": 65, "horizon": 520},
+  "layers": [
+    {"name": "ground", "solids": [
+      {"plane": [[-60, 0, 0.5], [60, 0, 0.5], [60, 0, 200], [-60, 0, 200]], "fill": "#8f8a86", "shade": 0, "line": false, "order": -5}]},
+    {"name": "buildings", "solids": [
+      {"box": [6, 0, 8, 9, 10, 9], "fill": "#d9825b", "windows": {"grid": [4, 4], "fill": "#4b5a70"}},
+      {"box": [6, 0, 19, 9, 15, 12], "fill": "#e8c07a", "windows": {"grid": [5, 6], "fill": "#4b5a70"}},
+      {"box": [-15, 0, 14, 9, 12, 14], "fill": "#8fa58c", "windows": {"grid": [5, 5], "fill": "#4b5a70"}}]}
+  ]
+}

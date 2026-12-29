@@ -1,0 +1,13 @@
+{
+  // The character lives in characters.json, so every page shows the same person.
+  // Open that file to see how the face, hair, light and clothes are built.
+  "size": [1200, 1400],
+  "include": "characters.json",
+  "background": {"type": "radial", "center": [760, 520], "radius": 1000, "colors": ["#f4b860", "#d9603b", "#6b2540"]},
+  "layers": [
+    {"name": "backdrop", "colors": [
+      {"all": true, "fill": {"type": "halftone", "color": "#6b2540@0.55", "size": 16, "angle": 30, "density": [0.0, 0.62], "direction": 115}}
+    ]},
+    {"use": "mara"}
+  ]
+}

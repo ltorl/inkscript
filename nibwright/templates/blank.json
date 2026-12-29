@@ -1,0 +1,17 @@
+// The smallest useful drawing: one shape, one colour, one bubble
+{
+  "size": [1200, 900],
+  "background": "#fdf6e9",
+  "font_size": 34,
+  "palette": {"ink": "#1b1a24", "main": "#e4572e"},
+  "defaults": {"line": {"fill": "ink", "thickness": 6}},
+  "lines": [
+    {"id": "blob", "points": [[420, 420], [600, 300], [790, 430], [600, 640]], "closed": true}
+  ],
+  "colors": [
+    {"at": [600, 460], "fill": "main"}
+  ],
+  "bubbles": [
+    {"text": "Hello!", "position": [920, 190], "tail": [770, 340]}
+  ]
+}

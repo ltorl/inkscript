@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+nibwright/native/build/
+build/
+dist/
+.venv/
+.DS_Store
+/render/
+/drawings/

@@ -1,0 +1,69 @@
+{
+  // A full comic page: a layout of panels, a drawing in each, lettering on top of everything.
+  "size": [1600, 2400],
+  "include": "characters.json",
+  "background": "#fffdf8",
+  "font_size": 34,
+  "defaults": {"bubble": {"caps": true, "font": "Comic Neue", "bold": true}},
+  "layout": {"margin": 60, "gutter": 26, "rows": [{"height": 1.15, "cols": 1}, {"height": 1.1, "cols": [1, 1.25]}, {"height": 1.45, "cols": [1.9, 1]}]},
+
+  "panels": [
+    {"id": "city", "src": "street.json"},
+
+    {"id": "wait", "drawing": {
+      "background": {"type": "linear", "angle": 90, "colors": ["#2b2f5e", "#b0576a"]},
+      "layers": [
+        {"name": "blinds", "colors": [{"rect": [-60, 40, 900, 22], "rotate": -7, "fill": "#f9c784@0.32", "repeat": {"count": 16, "offset": [0, 52]}}]},
+        {"use": "mara", "origin": [640, 900], "position": [236, 596], "scale": 0.6}
+      ]}},
+
+    {"id": "run", "drawing": {
+      "background": "#f3d9a4",
+      "camera": {"position": [0, 1.2, 0], "yaw": -16, "fov": 70, "horizon": 420},
+      "layers": [
+        {"name": "alley", "solids": [
+          {"plane": [[-30, 0, 1], [30, 0, 1], [30, 0, 60], [-30, 0, 60]], "fill": "#c98d62", "shade": 0, "line": false, "order": -5},
+          {"box": [-14, 0, 9, 9, 12, 8], "fill": "#d98a5b", "windows": {"grid": [4, 4], "fill": "#8c4b46"}},
+          {"box": [-14, 0, 19, 9, 9, 9], "fill": "#e0a36b", "windows": {"grid": [4, 3], "fill": "#8c4b46"}},
+          {"box": [3.4, 0, 8, 10, 14, 14], "fill": "#c8704f", "windows": {"grid": [5, 5], "fill": "#7a3c3f"}}]},
+        {"name": "streaks", "lines": [{"generate": "speed", "count": 46, "angle": -4, "length": 420, "thickness": [0, 5, 0], "fill": "#fff@0.85", "seed": 3, "clear": [320, 440, 210, 250]}]},
+        {"name": "shadow", "colors": [{"ellipse": [310, 640, 190, 14], "fill": "#5b2b33@0.55", "blur": 5}]},
+        {"use": "finch_run", "origin": [400, 900], "position": [300, 640], "scale": 0.62, "rotate": 4}
+      ]}},
+
+    {"id": "shock", "border": {"thickness": 14}, "drawing": {
+      "background": {"type": "radial", "center": [480, 440], "radius": 900, "colors": ["#fff3c4", "#ffb545", "#e2452f"]},
+      "layers": [
+        {"name": "burst", "lines": [{"generate": "focus", "center": [480, 380], "inner": [330, 350], "count": 130, "thickness": [16, 0], "fill": "#7a1330", "seed": 5}]},
+        {"use": "mara", "origin": [640, 700], "position": [470, 408], "scale": 0.78, "hide": "smirk", "show": "shock"}
+      ]}},
+
+    {"id": "after", "drawing": {
+      "background": "#17132b",
+      "layers": [
+        {"name": "view", "clip": {"rect": [70, 230, 340, 420]}, "colors": [
+          {"all": true, "fill": {"type": "linear", "from": [0, 230], "to": [0, 650], "colors": ["#4a1f4d", "#e2452f", "#ffd873"]}},
+          {"points": [[300, 560], [270, 500], [292, 440], [262, 384], [300, 330], [270, 270], [330, 226], [420, 220], [440, 320], [392, 372], [402, 440], [356, 490], [350, 560]], "closed": true, "fill": "#2a1330", "blur": 5},
+          {"polygon": [[60, 660], [60, 520], [110, 520], [110, 470], [160, 470], [160, 540], [214, 540], [214, 500], [280, 500], [280, 556], [360, 556], [360, 516], [420, 516], [420, 660]], "fill": "#17132b"}]},
+        {"name": "window", "lines": [{"rect": [70, 230, 340, 420], "thickness": 10}, {"start": [240, 230], "end": [240, 650], "thickness": 8}, {"start": [70, 440], "end": [410, 440], "thickness": 8}]},
+        {"name": "glow", "blend": "screen", "colors": [{"polygon": [[70, 650], [410, 650], [520, 830], [-60, 830]], "fill": {"type": "linear", "angle": 90, "colors": ["#ff9a55@0.55", "#ff9a55@0"]}}]},
+        // Mara from behind: one black shape with a lit edge reads faster than detail would.
+        {"name": "mara_back", "lines": [
+          {"id": "rim", "closed": true, "thickness": [4, 7, 4], "fill": "#ff9a55", "points": [{"at": [-10, 900], "corner": true}, [10, 760], [70, 700], {"at": [92, 684], "corner": true}, [84, 560], [118, 470], [176, 444], [234, 470], [266, 560], {"at": [260, 684], "corner": true}, [290, 700], [346, 760], {"at": [370, 900], "corner": true}]}],
+         "colors": [{"inside": "rim", "fill": "#0c0817"}]}
+      ]}}
+  ],
+
+  "bubbles": [
+    {"type": "caption", "panel": "city", "position": [26, 26], "anchor": "top-left", "text": "The city, 6:52 PM.\nSomebody left the lights on."},
+    {"panel": "wait", "position": [450, 122], "text": "You're late, Finch.", "tail": {"to": [425, 500], "bend": -0.12}, "italic": "late"},
+    {"panel": "run", "type": "shout", "position": [600, 160], "text": "They found us! Run!", "tail": {"to": [425, 292], "bend": -0.2}},
+    {"panel": "after", "type": "thought", "position": [234, 126], "text": "So much for a quiet evening.", "tail": [180, 420]}
+  ],
+
+  "text": [
+    {"panel": "shock", "text": "KRAKOOM!", "font": "Bangers", "font_size": 190, "position": [480, 742], "anchor": "center", "rotate": -7,
+     "fill": {"type": "linear", "angle": 90, "colors": ["#fff36b", "#ff7a1a"]}, "warp": {"arc": 28, "grow": [0.8, 1.2]},
+     "outline": [{"thickness": 9, "fill": "#2a0d1c"}, {"thickness": 8, "fill": "#fff"}], "shadow": {"offset": [14, 16], "solid": true, "fill": "#2a0d1c"}}
+  ]
+}

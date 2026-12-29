@@ -1,0 +1,442 @@
+{
+  // Reusable characters. A page pulls them in with "include": "characters.json" and places them with
+  //   {"use": "mara", "position": [x, y], "scale": 0.5}
+  // Layers marked "hidden" are switched per placement: {"use": "mara", "hide": "smirk", "show": "shock"}.
+  "size": [1800, 900],
+  "background": "#e9dcc6",
+  // Rendering this file shows the characters side by side. Files that include it ignore these layers.
+  "layers": [
+    {"use": "mara", "origin": [640, 700], "position": [330, 450], "scale": 0.6},
+    {"use": "mara", "origin": [640, 700], "position": [930, 450], "scale": 0.6, "hide": "smirk", "show": "shock"},
+    {"use": "finch_run", "origin": [400, 900], "position": [1510, 780], "scale": 0.72}
+  ],
+  "palette": {
+    "ink": "#1d1522", "skin": "#eebb94", "skin_shade": "#b8705c", "skin_light": "#ffdcb8", "eye_white": "#fbf4ea", "iris": "#3f7a6d",
+    "hair": "#3a2140", "hair_light": "#7d4a78", "lip": "#a8433f", "coat": "#b98a4c", "coat_shade": "#7d5636", "shirt": "#f2e6d4", "shirt_shade": "#b9a7a3"
+  },
+  "defaults": {"line": {"fill": "ink", "thickness": 6}},
+  "styles": {
+    "contour": {"thickness": [5, 9, 6, 9, 5]},
+    "strand": {"thickness": [0, 4, 0], "fill": "hair_light"},
+    "crease": {"thickness": [1, 6, 0]}
+  },
+  "symbols": {
+    // Bust of Mara: drawn on a 1200 x 1400 canvas, eyes at y = 645, chin at (708, 958).
+    "mara": {"layers": [
+        {"name": "hair_back", "lines": [
+          {"id": "back", "style": "contour", "closed": true, "points": [
+            [640, 262], [470, 290], [352, 410], [318, 590], [330, 770], {"at": [300, 936], "corner": true}, [420, 950], [560, 930], [760, 900],
+            {"at": [900, 930], "corner": true}, [878, 780], [884, 600], [858, 430], [772, 310]]}],
+         "colors": [{"inside": "back", "fill": {"type": "linear", "angle": 90, "colors": ["hair", "#24132b"]}}]},
+
+        {"name": "neck", "lines": [
+          {"id": "neck_l", "points": [[496, 810], [508, 960], [440, 1080], [330, 1130]]},
+          {"id": "neck_r", "points": [[722, 850], [724, 960], [792, 1076], [900, 1120]]},
+          {"id": "under_jaw", "start": [496, 810], "end": [722, 850], "thickness": 0},
+          {"id": "chest", "start": [330, 1130], "end": [900, 1120], "curve": [[610, 1330]], "thickness": 0},
+          // A line of thickness 0 is never seen: it divides the skin into light and shadow, and its blur fades one into the other.
+          {"id": "cast", "start": [508, 960], "end": [724, 960], "curve": [[612, 1040]], "thickness": 0, "blur": 5},
+          {"points": [[572, 1050], [592, 1106], [604, 1150]], "style": "crease"}, {"points": [[700, 1040], [668, 1100], [634, 1150]], "style": "crease"}],
+         "colors": [
+          {"at": [600, 1100], "fill": "skin"},
+          {"at": [610, 990], "fill": "skin_shade"}]},
+
+        // Lines always sit above colours inside one layer, so things that overlap get a layer each.
+        {"name": "shirt", "lines": [
+          {"id": "shirt", "closed": true, "polyline": [[430, 1070], [606, 1262], [812, 1068], [900, 1180], [760, 1420], [440, 1420], [360, 1180]]},
+          {"start": [606, 1262], "end": [606, 1420], "thickness": 5}],
+         "colors": [
+          {"id": "shirt", "inside": "shirt", "fill": "shirt"},
+          {"polygon": [[430, 1070], [606, 1262], [600, 1430], [430, 1420]], "clip": "shirt", "fill": "shirt_shade"}]},
+        {"name": "coat", "lines": [
+          {"id": "body_l", "closed": true, "points": [{"at": [400, 1066], "corner": true}, [250, 1130], [130, 1210], [70, 1430], {"at": [40, 1470], "corner": true}, {"at": [590, 1470], "corner": true}, {"at": [480, 1240], "corner": true}]},
+          {"id": "body_r", "closed": true, "points": [{"at": [838, 1062], "corner": true}, [960, 1120], [1070, 1196], [1140, 1430], {"at": [1150, 1470], "corner": true}, {"at": [620, 1470], "corner": true}, {"at": [740, 1240], "corner": true}]},
+          {"points": [[200, 1250], [236, 1320], [240, 1410]], "style": "crease"}, {"points": [[1010, 1230], [984, 1310], [990, 1410]], "style": "crease"}],
+         "colors": [
+          {"inside": "body_l", "fill": {"type": "linear", "angle": 0, "colors": ["coat_shade", "coat"]}},
+          {"inside": "body_r", "fill": {"type": "linear", "angle": 0, "colors": ["coat", "#dcae68"]}}]},
+        {"name": "lapels", "lines": [
+          {"id": "lapel_l", "closed": true, "points": [{"at": [448, 1036], "corner": true}, [380, 1080], {"at": [300, 1180], "corner": true}, {"at": [420, 1230], "corner": true}, {"at": [392, 1290], "corner": true}, {"at": [584, 1440], "corner": true}, [560, 1270], [500, 1150]]},
+          {"id": "lapel_r", "closed": true, "points": [{"at": [794, 1032], "corner": true}, [860, 1076], {"at": [940, 1170], "corner": true}, {"at": [830, 1226], "corner": true}, {"at": [858, 1290], "corner": true}, {"at": [628, 1440], "corner": true}, [660, 1270], [740, 1150]]}],
+         "colors": [{"inside": "lapel_l", "fill": "#92683f"}, {"inside": "lapel_r", "fill": "#d6a661"}]},
+
+        {"name": "head", "lines": [
+          {"id": "head", "closed": true, "thickness": [5, 8, 6, 8, 5], "points": [
+            [627, 330], [745, 362], [803, 431], [829, 519], [830, 596], [824, 640], [833, 706], [829, 780], [812, 850], [788, 902], [758, 942], [708, 958],
+            [642, 940], [592, 902], [546, 852], [507, 796], [450, 733], [420, 670], [410, 607], [411, 519], [438, 431], [504, 362]]}],
+         "colors": [
+          {"id": "skin", "inside": "head", "fill": {"type": "linear", "angle": 200, "colors": ["skin_light", "skin"]}},
+          // shadow side: one clean shape with a soft edge, clipped to the face
+          {"points": [[540, 480], [566, 600], [560, 690], [604, 790], [640, 860], [702, 905], [716, 980], [560, 980], [380, 760], [380, 480]], "closed": true, "clip": "skin", "fill": "skin_shade@0.75", "blur": 7},
+          {"ellipse": [640, 726, 66, 34], "clip": "skin", "fill": "#e07a5f@0.38", "blur": 16},
+          {"ellipse": [800, 716, 34, 30], "clip": "skin", "fill": "#e07a5f@0.38", "blur": 14}]},
+
+        {"name": "smirk", "lines": [
+          {"id": "lid_l", "points": [[684, 659], [673, 636], [640, 631], [590, 650]], "thickness": [4, 14, 9], "ends": {"start": "round", "end": "taper"}},
+          {"id": "lower_l", "points": [[684, 659], [655, 669], [619, 666], [590, 650]], "thickness": [1, 4, 3]},
+          {"points": [[676, 622], [644, 613], [600, 627]], "thickness": [0, 5, 0]},
+          {"start": [597, 648], "end": [576, 636], "curve": [584, 645], "thickness": [7, 0]},
+          {"id": "brow_l", "points": [[698, 600], [660, 577], [622, 570], [566, 592]], "thickness": [13, 18, 4], "fill": "hair"},
+          {"id": "lid_r", "points": [[756, 657], [778, 634], [804, 631], [820, 645]], "thickness": [4, 13, 7], "ends": {"start": "round", "end": "taper"}},
+          {"id": "lower_r", "points": [[756, 657], [790, 667], [812, 661], [820, 645]], "thickness": [1, 4, 3]},
+          {"points": [[762, 622], [786, 612], [814, 618]], "thickness": [0, 4, 0]},
+          {"id": "brow_r", "points": [[762, 598], [794, 571], [818, 568], [828, 582]], "thickness": [13, 16, 4], "fill": "hair"},
+          {"points": [[752, 690], [770, 744], [768, 768]], "thickness": [0, 5, 2]},
+          {"points": [[768, 768], [748, 782], [722, 783]], "thickness": [2, 7, 2]},
+          {"points": [[708, 746], [697, 764], [702, 780]], "thickness": [1, 5, 1]},
+          {"id": "mouth", "points": [[652, 822], [700, 838], [740, 836], [764, 838], [786, 828]], "thickness": [3, 7, 5, 7, 3]},
+          {"points": [[646, 812], [651, 822], [647, 832]], "thickness": [0, 4, 0]},
+          {"points": [[708, 876], [738, 881], [760, 874]], "thickness": [0, 5, 0]}],
+         "colors": [
+          {"points": [{"at": [688, 768], "corner": true}, [700, 782], [748, 784], {"at": [770, 768], "corner": true}, [758, 802], [716, 800]], "closed": true, "fill": "skin_shade@0.6", "blur": 3},
+          {"points": [{"at": [654, 822], "corner": true}, [700, 814], [722, 806], [740, 812], [756, 806], {"at": [786, 828], "corner": true}, [764, 838], [740, 836], [700, 838]], "closed": true, "fill": "lip"},
+          {"points": [{"at": [664, 827], "corner": true}, [700, 838], [740, 836], [764, 838], {"at": [782, 830], "corner": true}, [764, 858], [738, 866], [704, 860]], "closed": true, "fill": "#c75d52"},
+          {"ellipse": [742, 850, 17, 5, -4], "fill": "#ffd9c4@0.7", "blur": 2},
+          {"id": "white_l", "inside": ["lid_l", "lower_l"], "fill": {"type": "linear", "angle": 90, "colors": ["#c9b6b8", ["eye_white", 0.5]]}},
+          {"circle": [645, 648, 20], "clip": "white_l", "fill": {"type": "radial", "center": [645, 658], "radius": 24, "colors": ["#7fc4a8", "iris", ["#1d3b3a", 0.95]]}},
+          {"circle": [645, 647, 9], "clip": "white_l", "fill": "ink"}, {"circle": [652, 639, 5], "clip": "white_l", "fill": "#fff"},
+          {"id": "white_r", "inside": ["lid_r", "lower_r"], "fill": {"type": "linear", "angle": 90, "colors": ["#c9b6b8", ["eye_white", 0.5]]}},
+          {"ellipse": [795, 648, 16, 20], "clip": "white_r", "fill": {"type": "radial", "center": [795, 658], "radius": 22, "colors": ["#7fc4a8", "iris", ["#1d3b3a", 0.95]]}},
+          {"ellipse": [795, 647, 7, 9], "clip": "white_r", "fill": "ink"}, {"circle": [801, 639, 4.5], "clip": "white_r", "fill": "#fff"}]},
+
+        {"name": "shock", "hidden": true, "lines": [
+          {"id": "lid_l", "points": [[684, 661], [674, 622], [638, 612], [590, 648]], "thickness": [4, 13, 8], "ends": {"start": "round", "end": "taper"}},
+          {"id": "lower_l", "points": [[684, 661], [655, 686], [616, 680], [590, 648]], "thickness": [1, 5, 3]},
+          {"id": "brow_l", "points": [[700, 566], [660, 540], [618, 536], [562, 566]], "thickness": [12, 17, 4], "fill": "hair"},
+          {"id": "lid_r", "points": [[756, 658], [778, 618], [806, 612], [821, 642]], "thickness": [4, 12, 6], "ends": {"start": "round", "end": "taper"}},
+          {"id": "lower_r", "points": [[756, 658], [788, 682], [814, 672], [821, 642]], "thickness": [1, 5, 3]},
+          {"id": "brow_r", "points": [[764, 564], [794, 538], [816, 536], [828, 554]], "thickness": [12, 15, 4], "fill": "hair"},
+          {"points": [[752, 690], [770, 744], [768, 768]], "thickness": [0, 5, 2]},
+          {"points": [[768, 768], [748, 782], [722, 783]], "thickness": [2, 7, 2]},
+          {"points": [[708, 746], [697, 764], [702, 780]], "thickness": [1, 5, 1]},
+          {"id": "mouth", "closed": true, "thickness": 6, "points": [[690, 838], [722, 820], [752, 824], [772, 846], [768, 888], [738, 908], [704, 890]]}],
+         "colors": [
+          {"points": [{"at": [688, 768], "corner": true}, [700, 782], [748, 784], {"at": [770, 768], "corner": true}, [758, 802], [716, 800]], "closed": true, "fill": "skin_shade@0.6", "blur": 3},
+          {"points": [[676, 838], [720, 806], [756, 810], [786, 844], [780, 896], [738, 924], [692, 900]], "closed": true, "fill": "lip"},
+          {"id": "mouth", "inside": "mouth", "fill": "#4a1626"},
+          {"polygon": [[690, 838], [722, 818], [752, 822], [772, 846], [750, 844], [716, 842]], "clip": "mouth", "fill": "#fff6ec"},
+          {"ellipse": [736, 906, 26, 20], "clip": "mouth", "fill": "#d4625f"},
+          {"id": "white_l", "inside": ["lid_l", "lower_l"], "fill": "eye_white"},
+          {"circle": [646, 648, 17], "clip": "white_l", "fill": "iris"}, {"circle": [646, 648, 7], "clip": "white_l", "fill": "ink"}, {"circle": [652, 641, 4], "clip": "white_l", "fill": "#fff"},
+          {"id": "white_r", "inside": ["lid_r", "lower_r"], "fill": "eye_white"},
+          {"ellipse": [795, 647, 13, 17], "clip": "white_r", "fill": "iris"}, {"ellipse": [795, 647, 5, 7], "clip": "white_r", "fill": "ink"}, {"circle": [800, 640, 3.5], "clip": "white_r", "fill": "#fff"}]},
+
+        {"name": "hair_front", "lines": [
+          {"id": "sweep", "style": "contour", "closed": true, "points": [
+            {"at": [716, 352], "corner": true}, [640, 420], [560, 500], [520, 600], [508, 720], [520, 860], {"at": [470, 985], "corner": true}, [400, 960], [330, 840], [318, 660],
+            [330, 480], [420, 330], [550, 256], {"at": [690, 252], "corner": true}]},
+          {"id": "fringe", "style": "contour", "closed": true, "points": [
+            {"at": [712, 352], "corner": true}, [770, 400], [822, 470], [850, 560], [852, 700], {"at": [838, 850], "corner": true}, [896, 760], [908, 600], [880, 420], [800, 300], {"at": [686, 250], "corner": true}]},
+          {"points": [[690, 300], [560, 380], [450, 520], [420, 700], [440, 880]], "style": "strand"},
+          {"points": [[640, 290], [500, 360], [400, 500], [370, 680], [390, 850]], "style": "strand"},
+          {"points": [[700, 340], [600, 420], [500, 540], [470, 700], [482, 900]], "thickness": [0, 5, 0]},
+          {"points": [[600, 280], [460, 350], [366, 490], [346, 650]], "thickness": [0, 5, 0]},
+          {"points": [[730, 300], [820, 390], [872, 530], [880, 680]], "style": "strand"}],
+         "colors": [
+          {"id": "sweep", "inside": "sweep", "fill": "hair"},
+          {"points": [[640, 300], [520, 370], [430, 470], [396, 580], [440, 560], [510, 450], [620, 350]], "closed": true, "clip": "sweep", "fill": "hair_light@0.8", "blur": 6},
+          {"id": "fringe", "inside": "fringe", "fill": "hair"},
+          {"points": [[790, 350], [850, 440], [880, 560], [862, 560], [820, 450]], "closed": true, "clip": "fringe", "fill": "#e08a6a@0.85", "blur": 5}]}
+    ]},
+    // Finch, running: started as `nibwright guide figure --pose run --layer` plus `guide face --yaw 78 --layer`. Feet at (400, 900).
+    "finch_run": {
+      "name": "finch",
+      "palette": {
+        "skin": "#d9a27a",
+        "skin_shade": "#a86f55",
+        "ink": "#1d1522",
+        "top": "#4f8a8b",
+        "bottom": "#3b3550",
+        "shoe": "#d8d2c4",
+        "finch_hair": "#c9572f",
+        "eye_white": "#fbf4ea",
+        "iris": "#3b3550",
+        "mouth": "#4a1626"
+      },
+      "layers": [
+        {
+          "name": "arm_l",
+          "lines": [
+            {
+              "id": "hand_l",
+              "points": [[392.8, 584.8], [422.2, 640.3]],
+              "thickness": [22.3, 30.4, 16.2],
+              "fill": "skin",
+              "outline": {"thickness": 3.5, "fill": "ink"},
+              "tension": 1.4
+            },
+            {
+              "id": "arm_l",
+              "points": [[445.8, 397.7], [338.0, 481.9], [392.8, 584.8]],
+              "thickness": [42.5, 36.5, 34.4, 30.4, 20.3],
+              "fill": "top",
+              "outline": {"thickness": 3.5, "fill": "ink"},
+              "tension": 1.4
+            }
+          ]
+        },
+        {
+          "name": "leg_l",
+          "lines": [
+            {
+              "id": "foot_l",
+              "points": [[524.9, 873.1], [608.5, 893.9]],
+              "thickness": [26.3, 28.4, 20.3],
+              "fill": "shoe",
+              "outline": {"thickness": 3.5, "fill": "ink"},
+              "tension": 1.4
+            },
+            {
+              "id": "leg_l",
+              "points": [[394.2, 592.6], [549.6, 697.5], [524.9, 873.1]],
+              "thickness": [66.9, 52.7, 42.5, 40.5, 26.3],
+              "fill": "bottom",
+              "outline": {"thickness": 3.5, "fill": "ink"},
+              "tension": 1.4
+            }
+          ]
+        },
+        {
+          "name": "leg_r",
+          "lines": [
+            {
+              "id": "foot_r",
+              "points": [[124.1, 763.8], [121.1, 849.9]],
+              "thickness": [26.3, 28.4, 20.3],
+              "fill": "shoe",
+              "outline": {"thickness": 3.5, "fill": "ink"},
+              "tension": 1.4
+            },
+            {
+              "id": "leg_r",
+              "points": [[405.8, 596.0], [301.0, 751.4], [124.1, 763.8]],
+              "thickness": [66.9, 52.7, 42.5, 40.5, 26.3],
+              "fill": "bottom",
+              "outline": {"thickness": 3.5, "fill": "ink"},
+              "tension": 1.4
+            }
+          ]
+        },
+        {
+          "name": "neck",
+          "lines": [
+            {
+              "id": "neck",
+              "points": [[460.1, 384.9], [487.8, 308.7]],
+              "thickness": [36.5, 32.4],
+              "fill": "skin",
+              "outline": {"thickness": 3.5, "fill": "ink"},
+              "tension": 1.4
+            }
+          ]
+        },
+        {
+          "name": "torso",
+          "lines": [
+            {
+              "id": "torso",
+              "points": [[452.9, 410.0], [430.0, 489.6], [400.0, 594.3]],
+              "thickness": [72.9, 69.3, 65.6],
+              "fill": "top",
+              "outline": {"thickness": 3.5, "fill": "ink"}
+            }
+          ]
+        },
+        {
+          "name": "arm_r",
+          "lines": [
+            {
+              "id": "hand_r",
+              "points": [[643.8, 442.6], [694.7, 405.6]],
+              "thickness": [22.3, 30.4, 16.2],
+              "fill": "skin",
+              "outline": {"thickness": 3.5, "fill": "ink"},
+              "tension": 1.4
+            },
+            {
+              "id": "arm_r",
+              "points": [[465.3, 403.3], [549.5, 511.1], [643.8, 442.6]],
+              "thickness": [42.5, 36.5, 34.4, 30.4, 20.3],
+              "fill": "top",
+              "outline": {"thickness": 3.5, "fill": "ink"},
+              "tension": 1.4
+            }
+          ]
+        },
+        {
+          "name": "finch_head",
+          "layers": [
+            {
+              "name": "head",
+              "lines": [
+                {
+                  "id": "head",
+                  "points": [
+                    [501.5, 261.9],
+                    [521.5, 270.0],
+                    [529.6, 282.7],
+                    [532.2, 295.6],
+                    [532.3, 309.3],
+                    [530.4, 314.8],
+                    [533.2, 324.1],
+                    [540.5, 336.2],
+                    [538.1, 340.6],
+                    [530.4, 342.1],
+                    [530.9, 346.9],
+                    [529.5, 349.9],
+                    [529.1, 352.4],
+                    [528.3, 354.9],
+                    [525.5, 357.7],
+                    [525.4, 362.4],
+                    [523.8, 366.9],
+                    [515.1, 368.8],
+                    [505.9, 364.4],
+                    [499.1, 357.1],
+                    [491.5, 347.7],
+                    [483.9, 337.1],
+                    [464.7, 323.9],
+                    [456.4, 312.3],
+                    [454.9, 301.6],
+                    [457.7, 287.3],
+                    [465.0, 273.6],
+                    [478.5, 263.9]
+                  ],
+                  "closed": true,
+                  "thickness": 1.1
+                }
+              ],
+              "colors": [
+                {"id": "skin", "inside": "head", "fill": "skin"}
+              ]
+            },
+            {
+              "name": "ear_near",
+              "lines": [
+                {
+                  "id": "ear_l",
+                  "points": [[493.0, 313.2], [488.0, 307.4], [479.5, 308.9], [477.5, 317.4], [482.9, 326.4], [488.2, 332.3], [491.7, 327.5]],
+                  "thickness": 0.9
+                },
+                {
+                  "points": [[487.2, 311.8], [481.9, 312.7], [480.7, 318.0], [484.0, 323.6]],
+                  "thickness": [0.2, 0.6, 0.2]
+                }
+              ],
+              "colors": [
+                {"inside": "ear_l", "fill": "skin"}
+              ]
+            },
+            {
+              "name": "features",
+              "lines": [
+                {
+                  "id": "lid_l",
+                  "points": [[524.3, 319.2], [527.0, 313.2], [524.4, 312.7], [516.0, 317.9]],
+                  "thickness": [0.6, 1.8, 1.0],
+                  "ends": {"start": "round", "end": "taper"}
+                },
+                {
+                  "id": "lower_l",
+                  "points": [[524.3, 319.2], [523.9, 323.9], [520.0, 322.6], [516.0, 317.9]],
+                  "thickness": [0.2, 0.5, 0.4]
+                },
+                {
+                  "id": "brow_l",
+                  "points": [[530.1, 305.8], [528.0, 304.8], [523.8, 306.2], [514.9, 308.7]],
+                  "thickness": [2.1, 2.7, 0.6]
+                },
+                {
+                  "id": "nose_base",
+                  "points": [[539.9, 339.3], [534.0, 341.1], [528.5, 340.8]],
+                  "thickness": [0.3, 1.0, 0.3]
+                },
+                {
+                  "id": "nose_wing",
+                  "points": [[529.0, 334.3], [526.3, 337.1], [525.4, 339.7]],
+                  "thickness": [0.3, 0.7, 0.3]
+                },
+                {
+                  "id": "mouth",
+                  "points": [
+                    {
+                      "at": [519.2, 350.5],
+                      "corner": true
+                    },
+                    [527.1, 348.6],
+                    {
+                      "at": [529.2, 348.5],
+                      "corner": true
+                    },
+                    {
+                      "at": [527.0, 354.8],
+                      "corner": true
+                    },
+                    [522.7, 353.4]
+                  ],
+                  "closed": true,
+                  "thickness": 0.8
+                }
+              ],
+              "colors": [
+                {
+                  "id": "white_l",
+                  "inside": ["lid_l", "lower_l"],
+                  "fill": "eye_white"
+                },
+                {
+                  "ellipse": [524.5, 318.4, 2.2, 4.6],
+                  "fill": "iris",
+                  "clip": "white_l"
+                },
+                {
+                  "ellipse": [524.5, 318.4, 1.1, 2.3],
+                  "fill": "ink",
+                  "clip": "white_l"
+                },
+                {
+                  "ellipse": [523.7, 316.6, 0.6, 1.2],
+                  "fill": "#fff",
+                  "clip": "white_l"
+                },
+                {"inside": "mouth", "fill": "mouth"}
+              ]
+            }
+          ]
+        },
+        {
+          "name": "hair",
+          "lines": [
+            {
+              "id": "hair",
+              "closed": true,
+              "thickness": 3,
+              "points": [
+                {
+                  "at": [526, 285],
+                  "corner": true
+                },
+                [506, 293],
+                {
+                  "at": [492, 307],
+                  "corner": true
+                },
+                [478, 323],
+                {
+                  "at": [462, 343],
+                  "corner": true
+                },
+                [436, 315],
+                [438, 275],
+                [474, 247],
+                [514, 255]
+              ]
+            }
+          ],
+          "colors": [
+            {"inside": "hair", "fill": "finch_hair"}
+          ]
+        }
+      ]
+    }
+  }
+}
