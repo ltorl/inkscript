@@ -1,16 +1,19 @@
 <div align="center">
 
-# Nibwright
+<img src="assets/banner.svg" width="1900" alt="Nibwright" />
+
+<br>
+<br>
 
 **Draw images and graphic novels from the command line. No GUI.**
 
 You, or an AI agent, write a picture as one text file (JSON, YAML or Python). Nibwright inks it, colours it,
 letters it, and saves a PNG, PDF or CBZ.
 
-![No GUI](https://img.shields.io/badge/NO-GUI-d62828?style=for-the-badge)
-![Terminal](https://img.shields.io/badge/FULLY-TERMINAL-e94525?style=for-the-badge)
-![AI Optimized](https://img.shields.io/badge/AI-OPTIMIZED-f26522?style=for-the-badge)
-![Text Based](https://img.shields.io/badge/COMICS-CODE_BASED-ff9d00?style=for-the-badge)
+![No GUI](https://img.shields.io/badge/NO-GUI-16a34a?style=for-the-badge)
+![Terminal](https://img.shields.io/badge/FULLY-TERMINAL-0d9f86?style=for-the-badge)
+![AI Optimized](https://img.shields.io/badge/AI-OPTIMIZED-0a8fc4?style=for-the-badge)
+![Text Based](https://img.shields.io/badge/COMICS-CODE_BASED-3b6ef0?style=for-the-badge)
 
 </div>
 

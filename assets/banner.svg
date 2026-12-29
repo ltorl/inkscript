@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 440" width="1900" height="440" role="img" aria-label="Nibwright">
+  <title>Nibwright</title>
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="68" y1="0" x2="1831" y2="0"><stop offset="0" stop-color="#16a34a"/><stop offset="0.333" stop-color="#0d9f86"/><stop offset="0.667" stop-color="#0a8fc4"/><stop offset="1" stop-color="#3b6ef0"/></linearGradient>
+    <rect id="t" width="43" height="43" rx="5"/>
+    <clipPath id="name">
+    <use href="#t" x="68" y="102"/><use href="#t" x="212" y="102"/><use href="#t" x="68" y="150"/><use href="#t" x="116" y="150"/><use href="#t" x="212" y="150"/><use href="#t" x="68" y="198"/><use href="#t" x="164" y="198"/><use href="#t" x="212" y="198"/><use href="#t" x="68" y="246"/><use href="#t" x="212" y="246"/><use href="#t" x="68" y="294"/><use href="#t" x="212" y="294"/>
+    <use href="#t" x="301" y="102"/><use href="#t" x="301" y="150"/><use href="#t" x="301" y="198"/><use href="#t" x="301" y="246"/><use href="#t" x="301" y="294"/>
+    <use href="#t" x="390" y="102"/><use href="#t" x="438" y="102"/><use href="#t" x="486" y="102"/><use href="#t" x="390" y="150"/><use href="#t" x="534" y="150"/><use href="#t" x="390" y="198"/><use href="#t" x="438" y="198"/><use href="#t" x="486" y="198"/><use href="#t" x="390" y="246"/><use href="#t" x="534" y="246"/><use href="#t" x="390" y="294"/><use href="#t" x="438" y="294"/><use href="#t" x="486" y="294"/>
+    <use href="#t" x="623" y="102"/><use href="#t" x="815" y="102"/><use href="#t" x="623" y="150"/><use href="#t" x="815" y="150"/><use href="#t" x="623" y="198"/><use href="#t" x="719" y="198"/><use href="#t" x="815" y="198"/><use href="#t" x="623" y="246"/><use href="#t" x="671" y="246"/><use href="#t" x="767" y="246"/><use href="#t" x="815" y="246"/><use href="#t" x="623" y="294"/><use href="#t" x="815" y="294"/>
+    <use href="#t" x="904" y="102"/><use href="#t" x="952" y="102"/><use href="#t" x="1000" y="102"/><use href="#t" x="904" y="150"/><use href="#t" x="1048" y="150"/><use href="#t" x="904" y="198"/><use href="#t" x="952" y="198"/><use href="#t" x="1000" y="198"/><use href="#t" x="904" y="246"/><use href="#t" x="1048" y="246"/><use href="#t" x="904" y="294"/><use href="#t" x="1048" y="294"/>
+    <use href="#t" x="1137" y="102"/><use href="#t" x="1137" y="150"/><use href="#t" x="1137" y="198"/><use href="#t" x="1137" y="246"/><use href="#t" x="1137" y="294"/>
+    <use href="#t" x="1274" y="102"/><use href="#t" x="1322" y="102"/><use href="#t" x="1370" y="102"/><use href="#t" x="1226" y="150"/><use href="#t" x="1226" y="198"/><use href="#t" x="1322" y="198"/><use href="#t" x="1370" y="198"/><use href="#t" x="1226" y="246"/><use href="#t" x="1370" y="246"/><use href="#t" x="1274" y="294"/><use href="#t" x="1322" y="294"/><use href="#t" x="1370" y="294"/>
+    <use href="#t" x="1459" y="102"/><use href="#t" x="1603" y="102"/><use href="#t" x="1459" y="150"/><use href="#t" x="1603" y="150"/><use href="#t" x="1459" y="198"/><use href="#t" x="1507" y="198"/><use href="#t" x="1555" y="198"/><use href="#t" x="1603" y="198"/><use href="#t" x="1459" y="246"/><use href="#t" x="1603" y="246"/><use href="#t" x="1459" y="294"/><use href="#t" x="1603" y="294"/>
+    <use href="#t" x="1692" y="102"/><use href="#t" x="1740" y="102"/><use href="#t" x="1788" y="102"/><use href="#t" x="1740" y="150"/><use href="#t" x="1740" y="198"/><use href="#t" x="1740" y="246"/><use href="#t" x="1740" y="294"/>
+    </clipPath>
+  </defs>
+  <rect width="1900" height="440" fill="url(#g)" clip-path="url(#name)"/>
+</svg>
