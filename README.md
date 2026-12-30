@@ -82,6 +82,8 @@ nibwright render page.json
 
 * [**SKILL.md**](SKILL.md) teaches an agent to draw well: faces, figures, perspective, light, inking and page layout.
   Install it with `nibwright skill --install`.
+* [**SCRIPTING.md**](SCRIPTING.md) teaches it to turn a written story into a comic: pages, what each panel shows, dialogue, captions
+  and sound effects.
 * [**DOCS.md**](DOCS.md) is the full manual: every command and key.
 
 <br>

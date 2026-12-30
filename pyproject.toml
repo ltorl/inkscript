@@ -27,4 +27,4 @@ nibwright = ["templates/*.json"]
 "nibwright.fonts" = ["*.ttf", "*.txt"]
 
 [tool.setuptools.data-files]
-"share/nibwright" = ["SKILL.md", "DOCS.md"]
+"share/nibwright" = ["SKILL.md", "SCRIPTING.md", "DOCS.md"]

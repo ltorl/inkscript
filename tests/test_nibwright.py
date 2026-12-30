@@ -628,6 +628,13 @@ class TestFiles(unittest.TestCase):
             self.assertNotEqual(code, None)
         self.assertEqual(self.run_cli("guide", "face", "--at", "-20,40", "--layer")[0], 0)
 
+    def test_script_guide_comes_with_the_skill(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(self.run_cli("skill", "--install", "--dir", t)[0], 0)
+            for name in ("SKILL.md", "SCRIPTING.md"):
+                self.assertEqual((Path(t) / "nibwright" / name).read_text(encoding="utf-8"), (ROOT / name).read_text(encoding="utf-8"))
+        self.assertIn("# Writing the script", self.run_cli("docs", "scripting")[1])
+
     def test_script_drawing(self):
         with tempfile.TemporaryDirectory() as t:
             f = Path(t) / "s.py"
@@ -639,7 +646,7 @@ class TestDocs(unittest.TestCase):
     def test_json_blocks_in_the_docs_are_valid(self):
         """Every ```json block in the manual and the skill loads; fragments are wrapped into a drawing first."""
         n = 0
-        for name in ("DOCS.md", "SKILL.md", "README.md"):
+        for name in ("DOCS.md", "SKILL.md", "SCRIPTING.md", "README.md"):
             for m in re.finditer(r"```json\n(.*?)```", (ROOT / name).read_text(encoding="utf-8"), re.S):
                 d = parse_json(m.group(1), f"{name} block:\n{m.group(1)}\n")
                 if "size" not in d and "pages" not in d:

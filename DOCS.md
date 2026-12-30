@@ -93,8 +93,8 @@ and turn clockwise: `0` = right, `90` = down, `180` = left, `-90` = up.
 | `new FILE -t TEMPLATE` | Write a starter: `blank`, `page`, `portrait`, `characters`, `scene` or `room`. `--list` shows them. |
 | `guide face`, `guide figure`, `guide perspective` | Construction coordinates, see [Guides](#13-guides). |
 | `fonts [SEARCH]` | List fonts. |
-| `docs [TOPIC]` | Print this manual, or one section: `nibwright docs lines`. |
-| `skill` | Print the drawing skill for agents. `--install` installs it. |
+| `docs [TOPIC]` | Print this manual, or one section: `nibwright docs lines`. `nibwright docs scripting` prints the guide to writing a comic script. |
+| `skill` | Print the drawing skill for agents. `--install` installs it, together with the script guide. |
 | `build`, `doctor` | Compile the core; check the installation. |
 
 Flags of `render` (`watch` takes them too, `view` takes the picture ones):

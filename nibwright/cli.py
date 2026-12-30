@@ -405,6 +405,9 @@ def doc_file(name):
 
 
 def cmd_docs(args):
+    if (args.topic or "").lower() in ("scripting", "script", "writing"):
+        print(doc_file("SCRIPTING.md").read_text(encoding="utf-8"))
+        return 0
     text = doc_file("DOCS.md").read_text(encoding="utf-8")
     parts = re.split(r"(?m)^(?=## )", text)
     if not args.topic:
@@ -427,8 +430,9 @@ def cmd_skill(args):
         return 0
     d = Path(args.dir).expanduser() if args.dir else Path.home() / ".claude" / "skills"
     (d / "nibwright").mkdir(parents=True, exist_ok=True)
-    (d / "nibwright" / "SKILL.md").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
-    term.log(term.green(f"installed {d / 'nibwright' / 'SKILL.md'}"))
+    for f in (src, doc_file("SCRIPTING.md")):  # the skill links to the script guide, so they stay together
+        (d / "nibwright" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+        term.log(term.green(f"installed {d / 'nibwright' / f.name}"))
     return 0
 
 

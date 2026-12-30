@@ -1,6 +1,6 @@
 ---
 name: nibwright
-description: Draw images, comics and graphic novels with the nibwright command-line tool, which renders pictures from a JSON file. Use whenever asked to draw, sketch or illustrate something, or to make a comic page, manga, storyboard, character, portrait, scene, speech bubble or sound effect as an image. Covers faces and expressions, figures, hands, perspective, light, inking, colour, panel layout and lettering.
+description: Draw images, comics and graphic novels with the nibwright command-line tool, which renders pictures from a JSON file. Use whenever asked to draw, sketch or illustrate something, to adapt a written story into a comic, to write a comic script or dialogue, or to make a comic page, manga, storyboard, character, portrait, scene, speech bubble or sound effect as an image. Covers faces and expressions, figures, hands, perspective, light, inking, colour, panel layout, scripting and lettering.
 ---
 
 # Drawing with nibwright
@@ -244,6 +244,9 @@ evenly spaced.
 8. Texture with restraint: `halftone` for skies and shadows, `hatch` for grit, `noise` for smoke and stone.
 
 ## Pages
+
+**Adapting a story, or more than one page? Read [SCRIPTING.md](SCRIPTING.md) first** (or `nibwright docs scripting`): how to choose the beats, plan pages, decide what each
+panel shows and write the words.
 
 **Before drawing, write the script**: for each panel, one line with what happens, who is in it, the shot, and the words. One action per panel.
 
