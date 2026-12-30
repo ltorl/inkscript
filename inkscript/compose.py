@@ -128,7 +128,7 @@ def draw_colors(buf, layer, m, job):
             for key in keys:
                 if (gap, key) in taken and not c.clip_ids and c.fill.kind == "solid" and c.opacity == 1 and c.blend == "normal" and c.fill.color[3] == 1:
                     job.warn(c.path, f"fills the same section as {taken[gap, key]}. If they should differ, the lines between them "
-                                     "leave an opening: close it or raise 'gap' (see `nibwright inspect`)")
+                                     "leave an opening: close it or raise 'gap' (see `inkscript inspect`)")
                 taken.setdefault((gap, key), c.path)
             if job.painted and mask is not None and _sides(mask, box, canvas) >= 3:
                 job.warn(c.path, "spilled out to the page edges, so the section under 'at' is not closed. Join the ends of its lines "

@@ -1,4 +1,4 @@
-"""``nibwright`` command-line interface. Run ``nibwright --help`` or ``nibwright <command> --help``."""
+"""``inkscript`` command-line interface. Run ``inkscript --help`` or ``inkscript <command> --help``."""
 from __future__ import annotations
 
 import argparse
@@ -179,7 +179,7 @@ def cmd_render(args):
         if ext == ".pdf":
             flat = [Image.alpha_composite(Image.new("RGBA", m.size, "#fff"), m.convert("RGBA")).convert("RGB") for m in images]
             flat[0].save(path, save_all=True, append_images=flat[1:], resolution=args.dpi, quality=args.quality,
-                         title=doc.spec.get("title", doc.name), producer="nibwright")
+                         title=doc.spec.get("title", doc.name), producer="inkscript")
         else:
             import io
             with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as z:
@@ -342,7 +342,7 @@ def cmd_new(args):
         text = re.sub(r'"size":\s*\[[^\]]*\]', f'"size": [{w}, {h}]', text, count=1)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text, encoding="utf-8")
-    term.log(term.green(f"wrote {p}") + term.dim(f"   next: nibwright render {p}"))
+    term.log(term.green(f"wrote {p}") + term.dim(f"   next: inkscript render {p}"))
     return 0
 
 
@@ -398,7 +398,7 @@ def cmd_fonts(args):
 
 
 def doc_file(name):
-    for d in (ROOT.parent, Path(sys.prefix) / "share" / "nibwright"):
+    for d in (ROOT.parent, Path(sys.prefix) / "share" / "inkscript"):
         if (d / name).exists():
             return d / name
     fail(f"{name} is not part of this installation")
@@ -429,10 +429,10 @@ def cmd_skill(args):
         print(src.read_text(encoding="utf-8"))
         return 0
     d = Path(args.dir).expanduser() if args.dir else Path.home() / ".claude" / "skills"
-    (d / "nibwright").mkdir(parents=True, exist_ok=True)
+    (d / "inkscript").mkdir(parents=True, exist_ok=True)
     for f in (src, doc_file("SCRIPTING.md")):  # the skill links to the script guide, so they stay together
-        (d / "nibwright" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
-        term.log(term.green(f"installed {d / 'nibwright' / f.name}"))
+        (d / "inkscript" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+        term.log(term.green(f"installed {d / 'inkscript' / f.name}"))
     return 0
 
 
@@ -455,7 +455,7 @@ def cmd_doctor(args):
         nonlocal ok
         ok = ok and good
         print(f"  {term.style('ok  ' if good else 'FAIL', 32 if good else 31, sys.stdout)} {name:<14} {value}")
-    print(term.bold(f"nibwright {__version__}", sys.stdout))
+    print(term.bold(f"inkscript {__version__}", sys.stdout))
     row("python", platform.python_version(), sys.version_info >= (3, 9))
     for m in ("numpy", "pillow", "uharfbuzz"):
         try:
@@ -469,9 +469,9 @@ def cmd_doctor(args):
     row("compiler", native.compiler() or "none found (needed once, to build the core)", bool(native.compiler() or native.library_path()))
     try:
         row("native core", native.build())
-        import nibwright
+        import inkscript
         t = time.time()
-        im = nibwright.render({"size": [600, 400], "lines": [{"id": "a", "circle": [300, 200, 120], "thickness": 8}],
+        im = inkscript.render({"size": [600, 400], "lines": [{"id": "a", "circle": [300, 200, 120], "thickness": 8}],
                                "colors": [{"at": [300, 200], "fill": "#d63a2f"}], "bubbles": [{"text": "It works", "position": [300, 200]}]})
         row("test drawing", f"{(time.time() - t) * 1000:.0f} ms", im.getpixel((300, 100))[:3] == (0xd6, 0x3a, 0x2f))
     except Exception as e:  # noqa: BLE001 - doctor reports whatever goes wrong
@@ -482,9 +482,9 @@ def cmd_doctor(args):
 
 # ------------------------------------------------------------------------------- argument parsing
 def parser():
-    p = argparse.ArgumentParser(prog="nibwright", description="Draw images and graphic novels from a text file.",
-                                epilog="Start with: nibwright new page.json --template page && nibwright render page.json")
-    p.add_argument("--version", action="version", version=f"nibwright {__version__}")
+    p = argparse.ArgumentParser(prog="inkscript", description="Draw images and graphic novels from a text file.",
+                                epilog="Start with: inkscript new page.json --template page && inkscript render page.json")
+    p.add_argument("--version", action="version", version=f"inkscript {__version__}")
     sub = p.add_subparsers(dest="command", metavar="COMMAND", required=True)
 
     def add(name, fn, help_, file=True, aliases=()):
@@ -576,7 +576,7 @@ def parser():
     s = add("docs", cmd_docs, "print the manual, or one topic of it", file=False)
     s.add_argument("topic", nargs="?")
     s = add("skill", cmd_skill, "print or install the drawing skill for AI agents", file=False)
-    s.add_argument("--install", action="store_true", help="copy it into ~/.claude/skills/nibwright")
+    s.add_argument("--install", action="store_true", help="copy it into ~/.claude/skills/inkscript")
     s.add_argument("--dir", help="another skills folder to install into")
     s = add("build", cmd_build, "compile the native core", file=False)
     s.add_argument("--force", action="store_true")

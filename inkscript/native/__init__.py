@@ -1,7 +1,7 @@
 """ctypes bridge to the native raster core (``raster.cpp``).
 
 The shared library is compiled once, on first use, and cached next to the source (or in
-``$NIBWRIGHT_CACHE`` / ``~/.cache/nibwright`` when the package directory is read-only). The file
+``$INKSCRIPT_CACHE`` / ``~/.cache/inkscript`` when the package directory is read-only). The file
 name contains a hash of the source, so editing ``raster.cpp`` triggers a rebuild on its own.
 """
 from __future__ import annotations
@@ -41,8 +41,8 @@ class Paint(C.Structure):
 
 # ----------------------------------------------------------------------------- building
 def cache_dir() -> Path:
-    return Path(os.environ.get("NIBWRIGHT_CACHE") or
-                Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "nibwright")
+    return Path(os.environ.get("INKSCRIPT_CACHE") or
+                Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "inkscript")
 
 
 def _lib_name():
@@ -52,13 +52,13 @@ def _lib_name():
 
 
 def _build_dirs():
-    if os.environ.get("NIBWRIGHT_CACHE"):
+    if os.environ.get("INKSCRIPT_CACHE"):
         return [cache_dir()]
     return [SOURCE.parent / "build", cache_dir()]
 
 
 def compiler():
-    for c in (os.environ.get("NIBWRIGHT_CXX"), os.environ.get("CXX"), "clang++", "g++", "c++"):
+    for c in (os.environ.get("INKSCRIPT_CXX"), os.environ.get("CXX"), "clang++", "g++", "c++"):
         if c and shutil.which(c):
             return c
     return None
@@ -79,7 +79,7 @@ def build(force=False) -> Path:
     cxx = compiler()
     if not cxx:
         hint = "xcode-select --install" if platform.system() == "Darwin" else "sudo apt install g++"
-        raise NativeError(f"no C++ compiler found; install one ({hint}) and run `nibwright build`")
+        raise NativeError(f"no C++ compiler found; install one ({hint}) and run `inkscript build`")
     last = None
     for d in _build_dirs():
         try:
@@ -113,7 +113,7 @@ def lib():
             if _lib is None:
                 L = C.CDLL(str(build()))
                 if L.nw_abi() != ABI or L.nw_paint_size() != C.sizeof(Paint):
-                    raise NativeError("native core does not match this version; run `nibwright build --force`")
+                    raise NativeError("native core does not match this version; run `inkscript build --force`")
                 for f in ("nw_fill", "nw_stroke", "nw_blur", "nw_paint", "nw_composite", "nw_sample", "nw_barrier",
                           "nw_label_stats", "nw_label_mask", "nw_to8"):
                     getattr(L, f).restype = None

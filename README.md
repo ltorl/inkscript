@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="1900" alt="Nibwright" />
+<img src="assets/banner.svg" width="1900" alt="Inkscript" />
 
 <br>
 <br>
 
 **Draw images and graphic novels from the command line. No GUI.**
 
-You, or an AI agent, write a picture as one text file (JSON, YAML or Python). Nibwright inks it, colours it,
+You, or an AI agent, write a picture as one text file (JSON, YAML or Python). Inkscript inks it, colours it,
 letters it, and saves a PNG, PDF or CBZ.
 
 ![No GUI](https://img.shields.io/badge/NO-GUI-16a34a?style=for-the-badge)
@@ -25,14 +25,14 @@ From this folder:
 
 ```bash
 ./install.sh
-nibwright doctor
+inkscript doctor
 ```
 
 You need Python 3.9+ and a C++ compiler. Then:
 
 ```bash
-nibwright new page.json --template page
-nibwright render page.json
+inkscript new page.json --template page
+inkscript render page.json
 ```
 
 <br>
@@ -81,7 +81,7 @@ nibwright render page.json
 ## <!-- AI AGENTS LOOK HERE: --> Documentation
 
 * [**SKILL.md**](SKILL.md) teaches an agent to draw well: faces, figures, perspective, light, inking and page layout.
-  Install it with `nibwright skill --install`.
+  Install it with `inkscript skill --install`.
 * [**SCRIPTING.md**](SCRIPTING.md) teaches it to turn a written story into a comic: pages, what each panel shows, dialogue, captions
   and sound effects.
 * [**DOCS.md**](DOCS.md) is the full manual: every command and key.

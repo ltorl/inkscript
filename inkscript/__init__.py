@@ -1,7 +1,7 @@
-"""nibwright: draw images and graphic novels from a text file.
+"""inkscript: draw images and graphic novels from a text file.
 
-    import nibwright
-    img = nibwright.render({"size": [400, 300], "lines": [{"start": [20, 20], "end": [380, 280]}]})
+    import inkscript
+    img = inkscript.render({"size": [400, 300], "lines": [{"start": [20, 20], "end": [380, 280]}]})
     img.save("out.png")
 """
 __version__ = "1.0.0"
@@ -10,7 +10,7 @@ from .errors import DrawError, DrawErrors  # noqa: E402,F401
 
 
 def load(source, base=None):
-    """Load a drawing from a path or a dict. See :class:`nibwright.document.Document`."""
+    """Load a drawing from a path or a dict. See :class:`inkscript.document.Document`."""
     from .document import load as _load
     return _load(source, base)
 

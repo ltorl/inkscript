@@ -139,7 +139,7 @@
           {"id": "fringe", "inside": "fringe", "fill": "hair"},
           {"points": [[790, 350], [850, 440], [880, 560], [862, 560], [820, 450]], "closed": true, "clip": "fringe", "fill": "#e08a6a@0.85", "blur": 5}]}
     ]},
-    // Finch, running: started as `nibwright guide figure --pose run --layer` plus `guide face --yaw 78 --layer`. Feet at (400, 900).
+    // Finch, running: started as `inkscript guide figure --pose run --layer` plus `guide face --yaw 78 --layer`. Feet at (400, 900).
     "finch_run": {
       "name": "finch",
       "palette": {

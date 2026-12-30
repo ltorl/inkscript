@@ -1,22 +1,22 @@
 ---
-name: nibwright
-description: Draw images, comics and graphic novels with the nibwright command-line tool, which renders pictures from a JSON file. Use whenever asked to draw, sketch or illustrate something, to adapt a written story into a comic, to write a comic script or dialogue, or to make a comic page, manga, storyboard, character, portrait, scene, speech bubble or sound effect as an image. Covers faces and expressions, figures, hands, perspective, light, inking, colour, panel layout, scripting and lettering.
+name: inkscript
+description: Draw images, comics and graphic novels with the inkscript command-line tool, which renders pictures from a JSON file. Use whenever asked to draw, sketch or illustrate something, to adapt a written story into a comic, to write a comic script or dialogue, or to make a comic page, manga, storyboard, character, portrait, scene, speech bubble or sound effect as an image. Covers faces and expressions, figures, hands, perspective, light, inking, colour, panel layout, scripting and lettering.
 ---
 
-# Drawing with nibwright
+# Drawing with inkscript
 
 You write a JSON file, render it, **look at the image**, and correct it. Expect three to six rounds. A first render is a
 sketch, never the result.
 
 ```bash
-nibwright new page.json --template page      # or: blank, portrait, characters, scene, room
-nibwright render page.json -o page.png       # then open page.png and look at it
-nibwright render page.json -o eye.png --crop 500,300,400,300 --grid --names   # zoom in, with coordinates
-nibwright inspect page.json --image map.png  # numbered map of the areas you can colour
-nibwright docs bubbles                       # manual for one topic: lines, fills, colours, layers, ...
+inkscript new page.json --template page      # or: blank, portrait, characters, scene, room
+inkscript render page.json -o page.png       # then open page.png and look at it
+inkscript render page.json -o eye.png --crop 500,300,400,300 --grid --names   # zoom in, with coordinates
+inkscript inspect page.json --image map.png  # numbered map of the areas you can colour
+inkscript docs bubbles                       # manual for one topic: lines, fills, colours, layers, ...
 ```
 
-If the command is missing, run `./install.sh` in the nibwright folder, or use `python3 -m nibwright` from there.
+If the command is missing, run `./install.sh` in the inkscript folder, or use `python3 -m inkscript` from there.
 
 ## The model in one minute
 
@@ -63,7 +63,7 @@ If the command is missing, run `./install.sh` in the nibwright folder, or use `p
 **Never place a face by eye. Ask for the landmarks:**
 
 ```bash
-nibwright guide face --at 620,640 --height 620 --yaw 28 --pitch -3 --expression smirk --layer -o face.json
+inkscript guide face --at 620,640 --height 620 --yaw 28 --pitch -3 --expression smirk --layer -o face.json
 ```
 
 `--at` is the point between the eyes, `--height` is crown to chin. The result is a layer with correct foreshortening at
@@ -104,7 +104,7 @@ Hair is a **mass with volume**, not strands. Its outline sits outside the skull,
 * *Detail*: 4-8 thin lines, `"thickness": [0, 4, 0]`, following the flow from root to tip. One light band across the
   curve of the head, clipped and slightly blurred.
 
-`nibwright new characters.json --template characters` writes a complete head built this way, with two expressions. Copy its
+`inkscript new characters.json --template characters` writes a complete head built this way, with two expressions. Copy its
 structure, or start from it.
 
 ### Expressions
@@ -128,7 +128,7 @@ under the eyes, a thinner upper lip.
 ## Figures
 
 ```bash
-nibwright guide figure --at 800,1500 --height 1100 --pose run --set arm_r=-20,-60 --layer -o runner.json
+inkscript guide figure --at 800,1500 --height 1100 --pose run --set arm_r=-20,-60 --layer -o runner.json
 ```
 
 * An adult is 7 to 8 heads tall, a hero 8, a child 5 to 6, a cartoon 3. The crotch is at half the height, the elbow at the waist, the wrist at the
@@ -203,14 +203,14 @@ evenly spaced.
 
 * **The horizon is the viewer's eye level.** Everyone standing on the same ground as a standing viewer has their eyes on the horizon, near or
   far. Low horizon: the subject looms. High horizon: it looks small and watched.
-* To put people in the scene, get their size: `nibwright guide perspective scene.json --person 2,8` returns the page position of head and feet
+* To put people in the scene, get their size: `inkscript guide perspective scene.json --person 2,8` returns the page position of head and feet
   for a person at x = 2, z = 8. Place the figure there with `origin` at its feet.
 * `yaw` 0 is one point (corridors, calm, symmetry); 20-40 is two points (streets, corners); add `pitch` 15-30 for towers from below or a bird's eye view.
 * `fov` 35-50 is calm, 60-75 is the usual range, 90 and more is dramatic and distorts the edges.
 * For a room, use one box with `"inside": true`.
 * **Build interiors from these parts:** walls are one `inside` box; window panes are repeated `polygon`s on the wall; the same panes with a `cast` are the light on the floor;
   rugs, hoops and railings are `ring`s; pots, tables and lampshades are `cylinder`s; furniture is `box`es with a `shadow`. Draw people, plants and beds flat as symbols
-  and give them a 3D `position`: the size follows. `nibwright new room.json --template room` is a start.
+  and give them a 3D `position`: the size follows. `inkscript new room.json --template room` is a start.
 * **Space is a feeling.** For lonely or vast: a wide `fov`, a high ceiling, furniture pushed to the walls, small figures, and a large bare floor with one patch of light. For cosy: a long lens,
   overlapping furniture, things cut off by the frame.
 * **Halls and other huge rooms:** repeat one unit into the distance (window, pilaster, beam, patch of light, all with the same spacing), set `"depth": 5` in `defaults.line` so far lines
@@ -245,7 +245,7 @@ evenly spaced.
 
 ## Pages
 
-**Adapting a story, or more than one page? Read [SCRIPTING.md](SCRIPTING.md) first** (or `nibwright docs scripting`): how to choose the beats, plan pages, decide what each
+**Adapting a story, or more than one page? Read [SCRIPTING.md](SCRIPTING.md) first** (or `inkscript docs scripting`): how to choose the beats, plan pages, decide what each
 panel shows and write the words.
 
 **Before drawing, write the script**: for each panel, one line with what happens, who is in it, the shot, and the words. One action per panel.
@@ -306,6 +306,6 @@ Look at the full page, then crop into every face and hand. Ask:
 4. Does all light come from one side? Does the figure stand out from the background?
 5. Are bubbles in reading order, clear of faces, with tails toward the right speaker? Any typos?
 6. Is a character the same in every panel?
-7. `nibwright validate file.json --strict` passes.
+7. `inkscript validate file.json --strict` passes.
 
 Fix the worst problem first, render, and look again. If a shape will not come right after two attempts, delete it and draw it with fewer points.

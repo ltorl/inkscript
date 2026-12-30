@@ -196,7 +196,7 @@ def find(family, bold=False, italic=False, base=None):
         k, fb, fi = _pick(st, bold, italic)
         return _face(st[k][0], st[k][1], fb), 0.21 if fi else 0.0
     from ..errors import suggest
-    raise KeyError(f"unknown font '{family}'{suggest(name, [*BUNDLED, *fonts])}. `nibwright fonts` lists what is available")
+    raise KeyError(f"unknown font '{family}'{suggest(name, [*BUNDLED, *fonts])}. `inkscript fonts` lists what is available")
 
 
 @lru_cache(8)

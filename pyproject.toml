@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "nibwright"
+name = "inkscript"
 version = "1.0.0"
 description = "Draw images and graphic novels from a text file, on the command line"
 readme = "README.md"
@@ -15,16 +15,16 @@ license = {text = "MIT"}
 yaml = ["pyyaml"]
 
 [project.scripts]
-nibwright = "nibwright.cli:main"
+inkscript = "inkscript.cli:main"
 
 [tool.setuptools]
-packages = ["nibwright", "nibwright.native", "nibwright.fonts"]
+packages = ["inkscript", "inkscript.native", "inkscript.fonts"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-nibwright = ["templates/*.json"]
-"nibwright.native" = ["*.cpp"]
-"nibwright.fonts" = ["*.ttf", "*.txt"]
+inkscript = ["templates/*.json"]
+"inkscript.native" = ["*.cpp"]
+"inkscript.fonts" = ["*.ttf", "*.txt"]
 
 [tool.setuptools.data-files]
-"share/nibwright" = ["SKILL.md", "SCRIPTING.md", "DOCS.md"]
+"share/inkscript" = ["SKILL.md", "SCRIPTING.md", "DOCS.md"]

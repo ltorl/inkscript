@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 *.egg-info/
-nibwright/native/build/
+inkscript/native/build/
 build/
 dist/
 .venv/

@@ -602,7 +602,7 @@ Layout: [1, 1.5] / [1, 1.2] / [1, 1.3], first row taller
 
 ## 13. From script to drawing file
 
-| script | nibwright |
+| script | inkscript |
 |---|---|
 | Page and layout | `size`, and `layout` with `rows`: `{"height": 1.25, "cols": [1, 1.5]}` |
 | Slanted panel | a panel with `points` |
@@ -666,7 +666,7 @@ a few minutes and finds what a script hides. The proof for page 2 of the [exampl
 ```
 
 ```bash
-nibwright render proof.json -s 0.5 -o proof.png   # then look at it
+inkscript render proof.json -s 0.5 -o proof.png   # then look at it
 ```
 
 Look for:

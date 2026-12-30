@@ -1,14 +1,14 @@
-# Nibwright documentation
+# Inkscript documentation
 
 **Draw images and graphic novels from a text file. Everything happens on the command line.**
 
 A drawing is one JSON file (YAML and Python also work). It lists lines, the colours between them, panels, speech
-bubbles and lettering. Nibwright turns it into a PNG, a PDF or a CBZ comic book.
+bubbles and lettering. Inkscript turns it into a PNG, a PDF or a CBZ comic book.
 
 ```bash
-nibwright new page.json --template page   # write a starter page
-nibwright render page.json                # draw it: page.png
-nibwright render page.json -s 2 -o print.pdf
+inkscript new page.json --template page   # write a starter page
+inkscript render page.json                # draw it: page.png
+inkscript render page.json -s 2 -o print.pdf
 ```
 
 ## Table of contents
@@ -38,14 +38,14 @@ You need Python 3.9 or newer and a C++ compiler (`xcode-select --install` on mac
 and Ubuntu). The compiler is used once, to build the drawing core.
 
 ```bash
-./install.sh               # private environment in ~/.nibwright, command in ~/.local/bin
-nibwright doctor           # check everything
+./install.sh               # private environment in ~/.inkscript, command in ~/.local/bin
+inkscript doctor           # check everything
 ```
 
 Or install into an environment of your own with `pip install .`, or run from the folder with
-`python3 -m nibwright`. `./install.sh --uninstall` removes it.
+`python3 -m inkscript`. `./install.sh --uninstall` removes it.
 
-`nibwright skill --install` copies the drawing skill to `~/.claude/skills/nibwright`, so agents that support skills
+`inkscript skill --install` copies the drawing skill to `~/.claude/skills/inkscript`, so agents that support skills
 pick it up.
 
 ---
@@ -80,7 +80,7 @@ and turn clockwise: `0` = right, `90` = down, `180` = left, `-90` = up.
 
 ## 3. Commands
 
-`nibwright <command> --help` lists every flag. Any drawing can be `-` to read it from standard input.
+`inkscript <command> --help` lists every flag. Any drawing can be `-` to read it from standard input.
 
 | command | what it does |
 |---|---|
@@ -93,7 +93,7 @@ and turn clockwise: `0` = right, `90` = down, `180` = left, `-90` = up.
 | `new FILE -t TEMPLATE` | Write a starter: `blank`, `page`, `portrait`, `characters`, `scene` or `room`. `--list` shows them. |
 | `guide face`, `guide figure`, `guide perspective` | Construction coordinates, see [Guides](#13-guides). |
 | `fonts [SEARCH]` | List fonts. |
-| `docs [TOPIC]` | Print this manual, or one section: `nibwright docs lines`. `nibwright docs scripting` prints the guide to writing a comic script. |
+| `docs [TOPIC]` | Print this manual, or one section: `inkscript docs lines`. `inkscript docs scripting` prints the guide to writing a comic script. |
 | `skill` | Print the drawing skill for agents. `--install` installs it, together with the script guide. |
 | `build`, `doctor` | Compile the core; check the installation. |
 
@@ -428,7 +428,7 @@ footprints.
 curve (a list alternates: `[-15, 15]`), `from` and `to` (0-1) use part of the curve, and `"turn": false` keeps them upright.
 
 Put symbols in a file of their own and `include` it, and every page shows the same person.
-`nibwright new characters.json --template characters` writes one to start from.
+`inkscript new characters.json --template characters` writes one to start from.
 
 ---
 
@@ -661,10 +661,10 @@ Text inside a layer (a shop sign, a T-shirt) is part of the artwork; text at the
 Guides calculate the coordinates that are hard to judge by eye. They print JSON.
 
 ```bash
-nibwright guide face --at 600,500 --height 480 --yaw 30 --expression angry
-nibwright guide face --at 600,500 --height 480 --yaw 30 --layer -o face.json
-nibwright guide figure --at 800,1500 --height 1100 --pose run --set arm_r=-20,-60
-nibwright guide perspective street.json --person 2,8 --box 4,0,10,6,9,8
+inkscript guide face --at 600,500 --height 480 --yaw 30 --expression angry
+inkscript guide face --at 600,500 --height 480 --yaw 30 --layer -o face.json
+inkscript guide figure --at 800,1500 --height 1100 --pose run --set arm_r=-20,-60
+inkscript guide perspective street.json --person 2,8 --box 4,0,10,6,9,8
 ```
 
 * **`face`** turns a 3D head and reports the outline, hairline, eyes, irises, brows, nose, mouth, ears and neck.
@@ -692,7 +692,7 @@ Errors name the object, and all of them are listed at once. Warnings point out t
 | fade line does not separate two sections | Make both of its ends touch other lines. |
 | overlaps / runs off the page | Move the bubble or text. |
 
-`nibwright inspect drawing.json --image map.png` shows every section with its number and a safe point for `at`.
+`inkscript inspect drawing.json --image map.png` shows every section with its number and a safe point for `at`.
 `--crop` with `--grid` and `--names` shows a detail with its coordinates and line names.
 
 ---
@@ -700,14 +700,14 @@ Errors name the object, and all of them are listed at once. Warnings point out t
 ## 15. Python
 
 ```python
-import nibwright
+import inkscript
 
-image = nibwright.render("page.json", scale=2)        # a Pillow image
-image = nibwright.render({"size": [200, 100], "background": "tomato"})
-doc = nibwright.load("book.json")                     # doc.pages, doc.warnings
+image = inkscript.render("page.json", scale=2)        # a Pillow image
+image = inkscript.render({"size": [200, 100], "background": "tomato"})
+doc = inkscript.load("book.json")                     # doc.pages, doc.warnings
 ```
 
-Mistakes raise `nibwright.DrawErrors`, whose `errors` each have a `path` and a `msg`. A `.py` drawing is handy when a
+Mistakes raise `inkscript.DrawErrors`, whose `errors` each have a `path` and a `msg`. A `.py` drawing is handy when a
 picture has a lot of repetition:
 
 ```python
@@ -727,7 +727,7 @@ Limits: strokes have one fill along their length, solids that pass through each 
 (emoji) are not supported.
 
 ```
-nibwright/
+inkscript/
   cli.py           commands
   document.py      reads files; pages, layers, colours, panels, images
   lines.py         line shapes, thickness, ends, effect lines
@@ -742,4 +742,4 @@ nibwright/
 tests/             python3 -m unittest discover -s tests
 ```
 
-The bundled fonts are under the SIL Open Font License; their licences are in `nibwright/fonts`.
+The bundled fonts are under the SIL Open Font License; their licences are in `inkscript/fonts`.

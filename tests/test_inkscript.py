@@ -15,20 +15,20 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import nibwright  # noqa: E402
-from nibwright import curves, guides, native  # noqa: E402
-from nibwright.camera import Camera  # noqa: E402
-from nibwright.cli import main, page_list  # noqa: E402
-from nibwright.compose import render_page  # noqa: E402
-from nibwright.document import Ctx, Document, parse_json  # noqa: E402
-from nibwright.errors import DrawError, DrawErrors  # noqa: E402
-from nibwright.lines import END_DEFAULTS, parse_thickness, pressure  # noqa: E402
-from nibwright.text import parse_ranges  # noqa: E402
+import inkscript  # noqa: E402
+from inkscript import curves, guides, native  # noqa: E402
+from inkscript.camera import Camera  # noqa: E402
+from inkscript.cli import main, page_list  # noqa: E402
+from inkscript.compose import render_page  # noqa: E402
+from inkscript.document import Ctx, Document, parse_json  # noqa: E402
+from inkscript.errors import DrawError, DrawErrors  # noqa: E402
+from inkscript.lines import END_DEFAULTS, parse_thickness, pressure  # noqa: E402
+from inkscript.text import parse_ranges  # noqa: E402
 
 
 def draw(spec, scale=1.0, **kw):
     spec = {"size": [200, 200], **spec}
-    c = render_page(nibwright.load(spec).pages[0], scale, **kw)
+    c = render_page(inkscript.load(spec).pages[0], scale, **kw)
     return c.array(), c.warnings
 
 
@@ -149,7 +149,7 @@ class TestLines(Raises):
         self.assertEqual((px(a, 100, 150), px(a, 100, 157)), (RED, BLUE))
 
     def test_wobble_keeps_end_points(self):
-        from nibwright.lines import Line
+        from inkscript.lines import Line
         l = Line({"start": [10, 10], "end": [190, 150], "wobble": 8}, Ctx("."), "l")
         p = l.polylines((1, 0, 0, 1, 0, 0))[0][0]
         np.testing.assert_allclose(p[[0, -1]], [[10, 10], [190, 150]], atol=1e-6)
@@ -361,7 +361,7 @@ class TestShapes(Raises):
         self.problem({"shapes": [{"circle": [0, 0, 4], "scatter": {"box": [[1, 2, 4], [2, 3, 5]]}}]}, "camera")
 
     def test_ring_is_round_in_space(self):
-        d = nibwright.load({"size": [200, 200], **self.CAM, "lines": [{"ring": [0, 0, 5, 1]}]})
+        d = inkscript.load({"size": [200, 200], **self.CAM, "lines": [{"ring": [0, 0, 5, 1]}]})
         p, cam = curves.flatten(d.pages[0].root.lines[0].subs[0]), Camera(self.CAM["camera"], (200, 200))
         np.testing.assert_allclose(p[:, 0].max() - 100, -(p[:, 0].min() - 100), atol=0.01)
         np.testing.assert_allclose(p[:, 1].max(), cam.project([0, 0, 4])[1], atol=0.01)
@@ -370,14 +370,14 @@ class TestShapes(Raises):
     def test_cast_lands_where_the_light_goes(self):
         cam = Camera(self.CAM["camera"], (200, 200))
         cast = {"light": [1, -1, 0], "on": {"y": 0}}
-        d = nibwright.load({"size": [200, 200], **self.CAM, "lines": [{"polyline": [[-1, 1, 4], [-1, 2, 4]], "cast": cast}]})
+        d = inkscript.load({"size": [200, 200], **self.CAM, "lines": [{"polyline": [[-1, 1, 4], [-1, 2, 4]], "cast": cast}]})
         p = d.pages[0].root.lines[0].subs[0].bez
         np.testing.assert_allclose([p[0, 0], p[-1, 3]], [cam.project([0, 0, 4]), cam.project([1, 0, 4])], atol=1e-6)
         self.problem({**self.CAM, "lines": [{"polyline": [[0, 1, 4], [0, 2, 4]], "cast": {"light": [1, 1, 0]}}]}, "never reaches y = 0")
 
     def test_repeat_around_an_axis(self):
         cam = Camera(self.CAM["camera"], (200, 200))
-        d = nibwright.load({"size": [200, 200], **self.CAM, "lines": [{"start": [1, 0, 5], "end": [1, 1, 5], "repeat": {"count": 4, "around": [0, 5]}}]})
+        d = inkscript.load({"size": [200, 200], **self.CAM, "lines": [{"start": [1, 0, 5], "end": [1, 1, 5], "repeat": {"count": 4, "around": [0, 5]}}]})
         got = [s.bez[0, 0] for s in d.pages[0].root.lines[0].subs]
         np.testing.assert_allclose(got, [cam.project(q) for q in ([1, 0, 5], [0, 0, 6], [-1, 0, 5], [0, 0, 4])], atol=1e-6)
 
@@ -447,7 +447,7 @@ class TestText(Raises):
     def test_bold_is_heavier_and_wraps(self):
         ink = lambda **k: int((draw({"text": [{"text": "some words", "position": [5, 20], "font_size": 30, **k}]})[0][..., 0] < 128).sum())  # noqa: E731
         self.assertGreater(ink(bold=True), ink() * 1.15)
-        d = nibwright.load({"size": [400, 400], "text": [{"text": "one two three four five", "width": 100, "font_size": 24}]})
+        d = inkscript.load({"size": [400, 400], "text": [{"text": "one two three four five", "width": 100, "font_size": 24}]})
         self.assertGreater(len(d.pages[0].texts[0].lines), 2)
 
     def test_unknown_font(self):
@@ -462,7 +462,7 @@ class TestText(Raises):
 class TestBubbles(Raises):
     def test_every_type_fits_its_text(self):
         for t in ("speech", "round", "box", "caption", "thought", "shout", "whisper", "electric", "wavy"):
-            d = nibwright.load({"size": [800, 600], "bubbles": [{"type": t, "text": "Some longer words to wrap around", "position": [400, 300], "tail": [600, 520]}]})
+            d = inkscript.load({"size": [800, 600], "bubbles": [{"type": t, "text": "Some longer words to wrap around", "position": [400, 300], "tail": [600, 520]}]})
             b = d.pages[0].bubbles[0]
             self.assertLessEqual(b.text.w, 2 * b.hw, t)
             self.assertLessEqual(b.text.h, 2 * b.hh, t)
@@ -475,7 +475,7 @@ class TestBubbles(Raises):
     def test_edge(self):
         for side in ("left", "right", "top", "bottom", "top-left", "top-right", "bottom-left", "bottom-right"):
             for t in ("speech", "round", "box", "caption", "thought", "shout"):
-                d = nibwright.load({"size": [800, 600], "bubbles": [{"type": t, "text": "Stuck to the edge", "edge": side}]})
+                d = inkscript.load({"size": [800, 600], "bubbles": [{"type": t, "text": "Stuck to the edge", "edge": side}]})
                 b = d.pages[0].bubbles[0]
                 self.assertEqual(d.warnings, [], (side, t))
                 x0, y0, x1, y1 = b.visible()
@@ -511,11 +511,11 @@ class TestBubbles(Raises):
 
     def test_shape_keys(self):
         def size(**k):
-            b = nibwright.load({"size": [900, 600], "bubbles": [{"text": "Some words that wrap around", "position": [450, 300], **k}]}).pages[0].bubbles[0]
+            b = inkscript.load({"size": [900, 600], "bubbles": [{"text": "Some words that wrap around", "position": [450, 300], **k}]}).pages[0].bubbles[0]
             return b.hw / b.hh
         self.assertGreater(size(aspect=5), size(aspect=1) * 1.8)
         for k in ({"wobble": 4}, {"roundness": 5}, {"padding": [30, 8]}, {"tail": {"to": [700, 500], "type": "zigzag", "gap": 20, "from": 45}}):
-            self.assertEqual(nibwright.load({"size": [900, 600], "bubbles": [{"text": "Hello", "position": [450, 300], **k}]}).warnings, [])
+            self.assertEqual(inkscript.load({"size": [900, 600], "bubbles": [{"text": "Hello", "position": [450, 300], **k}]}).warnings, [])
 
     def test_warnings(self):
         _, w = draw({"bubbles": [{"text": "off the page", "position": [5, 100]}]})
@@ -535,7 +535,7 @@ class TestImagesAndPanels(Raises):
         with tempfile.TemporaryDirectory() as t:
             Image.new("RGB", (20, 10), "#ff0000").save(Path(t) / "r.png")
             (Path(t) / "d.json").write_text(json.dumps({"size": [200, 200], "images": [{"src": "r.png", "position": [40, 40], "scale": 4}]}))
-            a = render_page(nibwright.load(Path(t) / "d.json").pages[0]).array()
+            a = render_page(inkscript.load(Path(t) / "d.json").pages[0]).array()
         self.assertEqual([px(a, x, y) for x, y in ((45, 45), (115, 75), (125, 50), (80, 85))], [RED, RED, WHITE, WHITE])
 
     def test_rotated_drawing_keeps_sections(self):
@@ -545,7 +545,7 @@ class TestImagesAndPanels(Raises):
         self.assertEqual((px(a, 75, 86), px(a, 125, 114), px(a, 5, 5)), (RED, BLUE, WHITE))
 
     def test_layout(self):
-        d = nibwright.load({"size": [1000, 1000], "layout": {"margin": 50, "gutter": 20, "rows": [[1, 1], {"height": 2, "cols": 1}]}, "panels": [{}, {}, {}]})
+        d = inkscript.load({"size": [1000, 1000], "layout": {"margin": 50, "gutter": 20, "rows": [[1, 1], {"height": 2, "cols": 1}]}, "panels": [{}, {}, {}]})
         b = [v["box"] for v in d.pages[0].panels.values()]
         self.assertEqual(b[0][:2], [50, 50])
         self.assertEqual(b[1][0] - b[0][0] - b[0][2], 20)
@@ -556,7 +556,7 @@ class TestImagesAndPanels(Raises):
             f = Path(t) / "a.json"
             f.write_text('{"size": [9, 9], "images": [{"src": "a.json"}]}')
             with self.assertRaises(DrawErrors) as cm:
-                nibwright.load(f)
+                inkscript.load(f)
         self.assertIn("contains itself", str(cm.exception))
 
 
@@ -601,8 +601,8 @@ class TestFiles(unittest.TestCase):
         self.assertEqual(page_list("1,3-4", 5), [0, 2, 3])
 
     def test_templates(self):
-        for f in (ROOT / "nibwright" / "templates").glob("*.json"):
-            c = render_page(nibwright.load(f).pages[0], 0.4)
+        for f in (ROOT / "inkscript" / "templates").glob("*.json"):
+            c = render_page(inkscript.load(f).pages[0], 0.4)
             self.assertEqual([w for w in c.warnings], [], f.name)
 
     def test_cli(self):
@@ -632,14 +632,14 @@ class TestFiles(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             self.assertEqual(self.run_cli("skill", "--install", "--dir", t)[0], 0)
             for name in ("SKILL.md", "SCRIPTING.md"):
-                self.assertEqual((Path(t) / "nibwright" / name).read_text(encoding="utf-8"), (ROOT / name).read_text(encoding="utf-8"))
+                self.assertEqual((Path(t) / "inkscript" / name).read_text(encoding="utf-8"), (ROOT / name).read_text(encoding="utf-8"))
         self.assertIn("# Writing the script", self.run_cli("docs", "scripting")[1])
 
     def test_script_drawing(self):
         with tempfile.TemporaryDirectory() as t:
             f = Path(t) / "s.py"
             f.write_text("drawing = {'size': [50, 40], 'background': 'red'}")
-            self.assertEqual(nibwright.render(f).size, (50, 40))
+            self.assertEqual(inkscript.render(f).size, (50, 40))
 
 
 class TestDocs(unittest.TestCase):
@@ -652,7 +652,7 @@ class TestDocs(unittest.TestCase):
                 if "size" not in d and "pages" not in d:
                     d = {"size": [1600, 2400], **d}
                 with self.subTest(file=name, block=m.group(1)[:80]):
-                    doc = Document(d, ROOT / "nibwright" / "templates", "doc")
+                    doc = Document(d, ROOT / "inkscript" / "templates", "doc")
                     for p in doc.pages:
                         render_page(p, 0.25)
                 n += 1

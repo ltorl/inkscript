@@ -1,11 +1,11 @@
-// nibwright native raster core.
+// inkscript native raster core.
 //
 // A small, dependency-free 2D rasteriser: exact-in-x / 16x-in-y anti-aliased polygon filling, a
 // variable-width stroker, gradient and screentone paints, blend modes, blurs, and the section
 // labelling that lets a colour be poured into "whatever the lines enclose".
 //
 // All colour buffers are premultiplied float RGBA in display (sRGB) space. Everything is exported
-// through a plain C ABI and called from nibwright/native/__init__.py with ctypes.
+// through a plain C ABI and called from inkscript/native/__init__.py with ctypes.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
